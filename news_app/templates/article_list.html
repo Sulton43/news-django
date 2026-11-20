@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Barcha maqolalar</h1>
+    <p>Maqolalar sahifasi</p>
+    <p>Jami: {{ barcha.count }}</p>
+
+    <ul>
+        {% for maqola in barcha %}
+            <li>{{ maqola.title }}</li>
+            <li>{{ maqola.content }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
