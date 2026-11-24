@@ -7,8 +7,10 @@
 </head>
 <body>
     <h1>Salom Dunyo!</h1>
-    <p>Bu birinchi veb-sahifa!</p>
-    <p>Xabar: {{ title }}</p>
-
+    
+    <ul>
+        <li><a href="{% url 'salom' %}">Bosh sahifa</a></li>
+        <li><a href="{% url 'article_list' %}">Maqolalar</a></li>
+    </ul>
 </body>
 </html>

@@ -12,7 +12,7 @@
 
     <ul>
         {% for maqola in barcha %}
-            <li>{{ maqola.title }}</li>
+            <li><a href="{% url 'article_detail' pk=maqola.pk %}">{{ maqola.title }}</a></li>
             <li>{{ maqola.content }}</li>
         {% endfor %}
     </ul>
