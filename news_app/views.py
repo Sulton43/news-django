@@ -17,16 +17,12 @@ def salom(request):
 
 
 def article_list(request):
-    barcha = Article.objects.all()
+    barcha = barcha = Article.objects.select_related('author')
     context = {'title': 'Barcha maqolalar', 'barcha': barcha}
     return render(request, 'article_list.html', context)
 
 def add_article(request):
-    form = ArticleForm(request.POST or None) 
-    context = {'form': form}
-    return render(request, 'add_article.html', context)
-
-def create_article(request):
+    print(request.method)
     if request.method == 'POST':
         form = ArticleForm(request.POST or None)
         if form.is_valid():
@@ -35,26 +31,33 @@ def create_article(request):
             published_date = form.cleaned_data['published_date']
             article = Article(title=title, content=content, published_date=published_date)
             article.save()
+            article.tags.set(form.cleaned_data['tags'])
             return redirect('article_list')
     else:
         form = ArticleForm()
-    return render(request, 'add_article.html', {'form': form})
+    context = {'form': form}
+    return render(request, 'add_article.html', context)
+
 
 def edit_article(request, pk):
     if request.method == 'POST':
         title = request.POST.get('title')
         content = request.POST.get('content')
+        published_date = request.POST.get('published_date')
         article = get_object_or_404(Article, pk=pk)
         article.title = title
         article.content = content
+        article.published_date = published_date 
         article.save()
         return redirect('article_list')
     else:
         form = ArticleForm(instance=article)
-        return render(request, 'edit_article.html', {'form': form})
+        return redirect('article_detail', pk=pk)
 
+    
 def article_detail(request, pk):
     article = get_object_or_404(Article, pk=pk)
+    
     context = {'title': article.title, 'article': article}
     return render(request, 'article_detail.html', context)
 

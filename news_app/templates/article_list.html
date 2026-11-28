@@ -21,7 +21,11 @@
             {% for maqola in barcha %}
                 <li><a href="{% url 'article_detail' pk=maqola.pk %}">{{ maqola.title }}</a></li>
                 <li>{{ maqola.content }}</li>
+                <p>Muallif: {{ maqola.author.username }}</p>
+                <p>So'zlar soni: {{ maqola.word_count }}</p>
             {% endfor %}
+
+
         </ul>
             <a href="{% url 'add_article' %}" class="btn btn-success">Add new article</a>
             <hr>
