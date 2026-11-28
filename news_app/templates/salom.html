@@ -1,16 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>First template</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Bosh sahifa</title>
 </head>
 <body>
-    <h1>Salom Dunyo!</h1>
-    
-    <ul>
-        <li><a href="{% url 'salom' %}">Bosh sahifa</a></li>
-        <li><a href="{% url 'article_list' %}">Maqolalar</a></li>
-    </ul>
+    <nav class="navbar navbar-expand navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'salom' %}">Yangiliklar</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{% url 'salom' %}">Bosh sahifa</a>
+                <a class="nav-link" href="{% url 'article_list' %}">Maqolalar</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container text-center py-5">
+        <h1 class="display-4 fw-bold">Yangiliklar saytiga xush kelibsiz</h1>
+        <p class="lead text-muted mt-3">Eng so'nggi maqolalarni o'qing yoki o'zingiznikini yozing.</p>
+        <div class="mt-4">
+            <a href="{% url 'article_list' %}" class="btn btn-primary btn-lg me-2">Maqolalarni ko'rish</a>
+            <a href="{% url 'add_article' %}" class="btn btn-outline-success btn-lg">Maqola qo'shish</a>
+        </div>
+    </div>
 </body>
 </html>

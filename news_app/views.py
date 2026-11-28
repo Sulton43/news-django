@@ -17,7 +17,7 @@ def salom(request):
 
 
 def article_list(request):
-    barcha = barcha = Article.objects.select_related('author')
+    barcha = Article.objects.select_related('author')
     context = {'title': 'Barcha maqolalar', 'barcha': barcha}
     return render(request, 'article_list.html', context)
 
