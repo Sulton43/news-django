@@ -5,8 +5,9 @@ from django.views.generic import ListView
 from django.shortcuts import get_object_or_404
 from .forms import ArticleForm
 from django.shortcuts import redirect
-# Create your views here.
-
+from django.contrib.auth import authenticate, login, logout
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 # def salom_dunyo(request):
 #     context = {'title': 'Teslanign yangi "uchar" laqabli mashinasi chiqdi',}
 #     return render(request, 'salom.html', context)
@@ -20,6 +21,30 @@ def article_list(request):
     barcha = Article.objects.select_related('author')
     context = {'title': 'Barcha maqolalar', 'barcha': barcha}
     return render(request, 'article_list.html', context)
+
+
+def login_page(request):
+    return render(request, 'user/login.html', {'title': 'Login sahifasi'}) 
+
+def sign_in(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            messages.success(request, 'Siz muvaffaqiyatli tizimga kirdingiz.')
+            return redirect('profile')
+        messages.error(request, 'Login yoki parol noto‘g‘ri. Iltimos, qayta urinib ko‘ring.')
+        return redirect('sign_in')
+    return render(request, 'user/login.html', {'title': 'Login sahifasi'}) 
+
+@login_required(login_url="/login_page/")
+        
+def profile(request):
+    return render(request, 'profile.html', {'title': 'Profil sahifasi'})
+
+
 
 def add_article(request):
     print(request.method)
@@ -65,3 +90,8 @@ class List(ListView):
     model = Article
     template_name = 'article_list.html'
     context_object_name = 'barcha'
+
+
+def logout_user(request):
+    logout(request)
+    return redirect('sign_in')

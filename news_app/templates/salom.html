@@ -13,6 +13,7 @@
             <div class="navbar-nav">
                 <a class="nav-link" href="{% url 'salom' %}">Bosh sahifa</a>
                 <a class="nav-link" href="{% url 'article_list' %}">Maqolalar</a>
+                <a href="{% url 'login_page'%} " class="btn btn-outline-primary btn-lg ">Kirish</a>
             </div>
         </div>
     </nav>
@@ -24,6 +25,10 @@
             <a href="{% url 'article_list' %}" class="btn btn-primary btn-lg me-2">Maqolalarni ko'rish</a>
             <a href="{% url 'add_article' %}" class="btn btn-outline-success btn-lg">Maqola qo'shish</a>
         </div>
+    </div>
+
+    <div>
+        
     </div>
 </body>
 </html>
