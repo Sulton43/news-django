@@ -8,19 +8,35 @@ from django.shortcuts import redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-# def salom_dunyo(request):
-#     context = {'title': 'Teslanign yangi "uchar" laqabli mashinasi chiqdi',}
-#     return render(request, 'salom.html', context)
+from django.contrib.auth.forms import UserCreationForm
+
+
 
 
 def salom(request):
     return render(request, 'salom.html', {'title': 'Bosh sahifa'})
 
+@login_required(login_url="/login_page/")
 
 def article_list(request):
     barcha = Article.objects.select_related('author')
     context = {'title': 'Barcha maqolalar', 'barcha': barcha}
     return render(request, 'article_list.html', context)
+
+
+
+def register_page(request):
+    print(request.method)
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('salom')
+    else:
+        form = UserCreationForm()
+    context = {'form': form}    
+    return render(request, 'register.html', context)
 
 
 def login_page(request):
@@ -48,6 +64,7 @@ def profile(request):
 
 def add_article(request):
     print(request.method)
+    print(request.user)
     if request.method == 'POST':
         form = ArticleForm(request.POST or None)
         if form.is_valid():
