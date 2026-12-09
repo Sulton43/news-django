@@ -4,7 +4,7 @@ from news_app.models import Tag
 class ArticleForm(forms.Form):
     title = forms.CharField(
         label='Title',
-        max_length=3,
+        max_length=100,
         required=True,
         widget=forms.TextInput(attrs={'class': 'form-control mb-3 mt-3 border-2 border-secondary', 'placeholder': 'Maqola sarlavhasi'}),
     )
@@ -20,7 +20,14 @@ class ArticleForm(forms.Form):
         widget=forms.DateTimeInput(attrs={'class': 'form-control mb-3 mt-3 border-2 border-secondary', 'placeholder': 'Maqola chop etilgan sana'}),
     )
     tags = forms.ModelMultipleChoiceField(
+        label='Tags',
         queryset=Tag.objects.all(),
         required=False,
         widget=forms.CheckboxSelectMultiple,
+        
+    )
+    image = forms.ImageField(
+        label='Image',
+        required=False,
+        widget=forms.ClearableFileInput(attrs={'class': 'form-control mb-3 mt-3 border-2 border-secondary'}),
     )

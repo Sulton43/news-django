@@ -15,7 +15,7 @@
         <hr>
         <div class="row">
            <div class="col-md-6">
-                <form  action="{% url 'add_article' %}" method="POST" novalidate >
+                <form  action="{% url 'add_article' %}" method="POST" enctype="multipart/form-data"  novalidate >
                     {% csrf_token %}
                     {{ form.as_div }}
                     <button type="submit" class="btn btn-success">Qo'shish + </button>

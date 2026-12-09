@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -16,6 +17,7 @@
                 {% endfor %}
 
                 <div class="card shadow-sm">
+                    <img src="{% static "images/Sulton.png" %}" alt="Logo" class="img-fluid jdu">
                     <div class="card-body text-center p-4">
                         <h1 class="h3">Profil sahifasi</h1>
                         <p class="lead">Xush kelibsiz, {{ user.username }}!</p>

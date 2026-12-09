@@ -1,7 +1,16 @@
-from django.urls import path
+from django.urls import path, include
 from .views import add_article, article_detail, article_list, edit_article, login_page, sign_in, profile, logout_user, register_page
 from .views import List
 from .views import salom
+from django.conf import settings
+from django.conf.urls.static import static
+from rest_framework.routers import DefaultRouter
+from .views import ArticleViewSet
+
+
+router = DefaultRouter()
+router.register('news', ArticleViewSet)
+
 
 
 urlpatterns=[
@@ -16,4 +25,9 @@ urlpatterns=[
     path('edit_article/<int:pk>/', edit_article, name='edit_article'),
     path('articles_class/', List.as_view(), name='article_list_class'),
     path('articles/<int:pk>/', article_detail, name='article_detail'),
+    path('api/', include(router.urls)),
+
 ]
+
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

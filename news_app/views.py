@@ -9,6 +9,8 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
+from rest_framework import viewsets
+from .serializers import ArticleSerializer
 
 
 
@@ -66,12 +68,13 @@ def add_article(request):
     print(request.method)
     print(request.user)
     if request.method == 'POST':
-        form = ArticleForm(request.POST or None)
+        form = ArticleForm(request.POST, request.FILES or None)
         if form.is_valid():
             title = form.cleaned_data['title']
             content = form.cleaned_data['content']
             published_date = form.cleaned_data['published_date']
-            article = Article(title=title, content=content, published_date=published_date)
+            image = form.cleaned_data['image']
+            article = Article(title=title, content=content, published_date=published_date, image=image)
             article.save()
             article.tags.set(form.cleaned_data['tags'])
             return redirect('article_list')
@@ -112,3 +115,8 @@ class List(ListView):
 def logout_user(request):
     logout(request)
     return redirect('sign_in')
+
+class ArticleViewSet(viewsets.ModelViewSet):
+    queryset = Article.objects.all()
+    serializer_class = ArticleSerializer
+    

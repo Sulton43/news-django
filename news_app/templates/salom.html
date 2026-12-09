@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -5,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <title>Bosh sahifa</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
     <nav class="navbar navbar-expand navbar-dark bg-dark">
@@ -19,6 +21,7 @@
     </nav>
 
     <div class="container text-center py-5">
+        <img src="{% static "images/news.png" %}" alt="Logo" class="img-fluid jdu">
         <h1 class="display-4 fw-bold">Yangiliklar saytiga xush kelibsiz</h1>
         <p class="lead text-muted mt-3">Eng so'nggi maqolalarni o'qing yoki o'zingiznikini yozing.</p>
         <div class="mt-4">

@@ -1,3 +1,4 @@
+from django.contrib.auth import forms
 from django.db import models
 
 # Create your models here.
@@ -15,6 +16,7 @@ class Article(models.Model):
     published_date = models.DateTimeField(auto_now_add=True, null=True)
     author = models.ForeignKey('auth.User', on_delete=models.CASCADE, null=True)
     tags = models.ManyToManyField(Tag, blank=True)
+    image = models.ImageField(upload_to='images/', null=True, blank=True)
 
     @property
     def word_count(self):
@@ -37,4 +39,3 @@ class Profile(models.Model):
     
     class Meta:
         verbose_name_plural = 'Profiles'
-
