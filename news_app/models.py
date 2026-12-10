@@ -3,6 +3,14 @@ from django.db import models
 
 # Create your models here.
 
+
+
+class Category(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+
+    def __str__(self):
+        return self.name
+
 class Tag(models.Model):
     name = models.CharField(max_length=50, unique=True)
 
@@ -13,6 +21,7 @@ class Tag(models.Model):
 class Article(models.Model):
     title = models.CharField(max_length=100, null=True)
     content = models.TextField(max_length=1000, null=True)
+    category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True)
     published_date = models.DateTimeField(auto_now_add=True, null=True)
     author = models.ForeignKey('auth.User', on_delete=models.CASCADE, null=True)
     tags = models.ManyToManyField(Tag, blank=True)
@@ -27,6 +36,7 @@ class Article(models.Model):
 
     def __str__(self):
         return self.title
+
 
 class Profile(models.Model):
     user = models.OneToOneField('auth.User', on_delete=models.CASCADE)
