@@ -1,0 +1,5 @@
+Django>=6.1,<6.2
+djangorestframework>=3.16
+Pillow>=11.0
+pytest>=8.0
+pytest-django>=4.9

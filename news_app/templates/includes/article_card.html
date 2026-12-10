@@ -1,0 +1,17 @@
+<article class="article-card h-100 d-flex flex-column">
+    <a href="{{ article.get_absolute_url }}">
+        {% if article.image %}
+            <img src="{{ article.image.url }}" alt="{{ article.title }}" class="cover" loading="lazy">
+        {% else %}
+            <div class="cover-placeholder"><i class="bi bi-newspaper"></i></div>
+        {% endif %}
+    </a>
+    <div class="p-3 d-flex flex-column flex-grow-1">
+        {% if article.category %}<a href="{{ article.category.get_absolute_url }}" class="category-label">{{ article.category.name }}</a>{% endif %}
+        <h3 class="card-title headline mt-1"><a href="{{ article.get_absolute_url }}" class="text-decoration-none">{{ article.title }}</a></h3>
+        <p class="text-secondary small flex-grow-1">{{ article.lead|truncatechars:140 }}</p>
+        <div class="meta">
+            {% if article.author %}{{ article.author.get_full_name|default:article.author.username }} · {% endif %}{{ article.published_at|date:"d.m.Y" }}
+        </div>
+    </div>
+</article>

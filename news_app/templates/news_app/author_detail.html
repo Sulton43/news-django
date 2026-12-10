@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ author.get_full_name|default:author.username }} — {{ brand_name }}{% endblock %}
+{% block content %}
+<div class="author-card p-4 mb-4 d-flex gap-4 align-items-center">
+    {% include "includes/avatar.html" with person=author size="avatar-lg" %}
+    <div>
+        <h1 class="h3 headline mb-1">{{ author.get_full_name|default:author.username }}</h1>
+        {% if author.profile.position %}<div class="text-brand fw-semibold">{{ author.profile.position }}</div>{% endif %}
+        {% if author.profile.bio %}<p class="text-secondary mt-2 mb-0">{{ author.profile.bio }}</p>{% endif %}
+        <div class="meta mt-2">{{ page_obj.paginator.count }} ta maqola</div>
+    </div>
+</div>
+<h2 class="section-title">Muallif maqolalari</h2>
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for article in page_obj %}
+        <div class="col">{% include "includes/article_card.html" %}</div>
+    {% empty %}
+        <p class="text-secondary">Hali nashr etilgan maqola yo'q.</p>
+    {% endfor %}
+</div>
+{% include "includes/pagination.html" %}
+{% endblock %}

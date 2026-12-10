@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} — {{ brand_name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-lg-8">
+
+    {% if not article.is_published %}
+    <div class="panel p-3 mb-4 border-warning">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>Holat: {% include "includes/status_badge.html" with status=article.status label=article.get_status_display %}
+                <span class="text-secondary small ms-2">Bu sahifani faqat muallif va muharrir ko'radi.</span></div>
+            <div class="d-flex gap-2">
+                {% if can_edit %}<a href="{% url 'article_edit' article.pk %}" class="btn btn-sm btn-outline-dark"><i class="bi bi-pencil"></i> Tahrirlash</a>{% endif %}
+                {% if is_editor and article.status == 'review' %}
+                    <form method="post" action="{% url 'article_approve' article.pk %}">{% csrf_token %}
+                        <button class="btn btn-sm btn-success"><i class="bi bi-check-lg"></i> Tasdiqlash</button></form>
+                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="collapse" data-bs-target="#rejectBox">Rad etish</button>
+                {% endif %}
+            </div>
+        </div>
+        {% if article.editor_note %}<div class="alert alert-danger mt-3 mb-0"><strong>Muharrir izohi:</strong> {{ article.editor_note }}</div>{% endif %}
+        {% if problems %}
+            <ul class="small text-danger mt-3 mb-0">{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if is_editor and article.status == 'review' %}
+        <form id="rejectBox" class="collapse mt-3" method="post" action="{% url 'article_reject' article.pk %}">{% csrf_token %}
+            {{ reject_form.note.label_tag }} {{ reject_form.note }}
+            <button class="btn btn-sm btn-danger mt-2">Jurnalistga qaytarish</button>
+        </form>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <article>
+        {% if article.category %}<a href="{{ article.category.get_absolute_url }}" class="category-label">{{ article.category.name }}</a>{% endif %}
+        <h1 class="headline display-6 mt-2">{{ article.title }}</h1>
+        <div class="meta mb-3">
+            {% if article.published_at %}{{ article.published_at|date:"d.m.Y H:i" }} · {% endif %}{{ article.reading_minutes }} daqiqa o'qish
+        </div>
+        {% if article.lead %}<p class="article-lead my-4">{{ article.lead }}</p>{% endif %}
+        {% if article.image %}<img src="{{ article.image.url }}" alt="{{ article.title }}" class="article-hero mb-4">{% endif %}
+        <div class="article-body">{{ article.content|linebreaks }}</div>
+
+        {% if article.source %}<p class="meta"><i class="bi bi-link-45deg"></i> Manba: {{ article.source }}</p>{% endif %}
+        <div class="d-flex flex-wrap gap-2 my-3">
+            {% for t in article.tags.all %}<a href="{% url 'home' %}?tag={{ t.name|urlencode }}" class="badge rounded-pill text-bg-light border text-decoration-none">#{{ t.name }}</a>{% endfor %}
+        </div>
+    </article>
+
+    {% if article.is_published and can_edit or article.is_published and can_delete %}
+    <div class="d-flex gap-2 mb-3">
+        {% if can_edit %}<a href="{% url 'article_edit' article.pk %}" class="btn btn-sm btn-outline-dark"><i class="bi bi-pencil"></i> Tahrirlash</a>{% endif %}
+        {% if is_editor %}<form method="post" action="{% url 'article_unpublish' article.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-warning">Nashrdan olish</button></form>{% endif %}
+        {% if can_delete %}<a href="{% url 'article_delete' article.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> O'chirish</a>{% endif %}
+    </div>
+    {% endif %}
+
+    {% if article.author %}
+    <div class="author-card p-3 d-flex gap-3 align-items-center my-4">
+        {% include "includes/avatar.html" with person=article.author %}
+        <div>
+            <a href="{% url 'author_detail' article.author.username %}" class="fw-bold text-decoration-none">{{ article.author.get_full_name|default:article.author.username }}</a>
+            {% if article.author.profile.position %}<div class="small text-secondary">{{ article.author.profile.position }}</div>{% endif %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if article.is_published %}
+    <section id="comments" class="mt-5">
+        <h2 class="section-title">Izohlar ({{ comments|length }})</h2>
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'comment_add' article.pk %}" class="mb-4">{% csrf_token %}
+                {{ comment_form.text }}
+                <button class="btn btn-brand btn-sm mt-2">Yuborish</button>
+            </form>
+        {% else %}
+            <p class="text-secondary">Izoh yozish uchun <a href="{% url 'login' %}?next={{ request.path }}">kiring</a> yoki <a href="{% url 'register' %}">ro'yxatdan o'ting</a>.</p>
+        {% endif %}
+        {% for comment in comments %}
+            <div class="border-bottom py-3">
+                <div class="d-flex justify-content-between">
+                    <strong>{{ comment.author.get_full_name|default:comment.author.username }}</strong>
+                    <span class="meta">{{ comment.created_at|date:"d.m.Y H:i" }}</span>
+                </div>
+                <p class="mb-1 mt-1">{{ comment.text|linebreaksbr }}</p>
+                {% if comment.author == user or is_editor %}
+                    <form method="post" action="{% url 'comment_delete' comment.pk %}">{% csrf_token %}
+                        <button class="btn btn-link btn-sm text-danger p-0">o'chirish</button></form>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p class="text-secondary">Hali izoh yo'q. Birinchi bo'ling!</p>
+        {% endfor %}
+    </section>
+    {% endif %}
+</div>
+
+{% if related %}
+<div class="col-lg-8 mt-5">
+    <h2 class="section-title">Mavzuga oid</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        {% for article in related %}<div class="col">{% include "includes/article_card.html" %}</div>{% endfor %}
+    </div>
+</div>
+{% endif %}
+</div>
+{% endblock %}

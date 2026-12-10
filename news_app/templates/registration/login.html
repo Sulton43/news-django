@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Kirish — {{ brand_name }}{% endblock %}
+{% block content %}
+<div class="panel p-4 mx-auto" style="max-width: 420px">
+    <h1 class="h4 headline text-center mb-4">Kirish</h1>
+    {% if form.non_field_errors %}<div class="alert alert-danger small">Login yoki parol noto'g'ri.</div>{% endif %}
+    <form method="post" novalidate>{% csrf_token %}
+        <div class="mb-3"><label class="form-label" for="id_username">Foydalanuvchi nomi</label>
+            <input type="text" name="username" id="id_username" class="form-control" value="{{ form.username.value|default:'' }}" autofocus required></div>
+        <div class="mb-3"><label class="form-label" for="id_password">Parol</label>
+            <input type="password" name="password" id="id_password" class="form-control" required></div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-brand w-100">Kirish</button>
+    </form>
+    <p class="text-center small mt-3 mb-0">Akkauntingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'ting</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ brand_name }}{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<div class="topbar text-white-50 py-1">
+    <div class="container d-flex justify-content-between align-items-center">
+        <span>{% now "j-E, Y" %}</span>
+        <div class="d-flex gap-3 align-items-center">
+            {% if user.is_authenticated %}
+                {% if user_is_editor %}<a class="text-white text-decoration-none" href="{% url 'review_queue' %}"><i class="bi bi-check2-square"></i> Tekshiruv</a>{% endif %}
+                {% if user_is_journalist %}<a class="text-white text-decoration-none" href="{% url 'dashboard' %}"><i class="bi bi-pencil-square"></i> Mening maqolalarim</a>{% endif %}
+                <a class="text-white text-decoration-none" href="{% url 'profile_edit' %}"><i class="bi bi-person-circle"></i> {{ user.get_full_name|default:user.username }}</a>
+                <form method="post" action="{% url 'logout' %}" class="d-inline">{% csrf_token %}
+                    <button class="btn btn-link btn-sm p-0 text-white-50 text-decoration-none">Chiqish</button>
+                </form>
+            {% else %}
+                <a class="text-white text-decoration-none" href="{% url 'login' %}">Kirish</a>
+                <a class="text-white text-decoration-none" href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<header class="bg-white">
+    <div class="container py-3 d-flex flex-wrap gap-3 justify-content-between align-items-center">
+        <a href="{% url 'home' %}" class="site-brand text-decoration-none text-dark">{{ brand_name }}<span>.</span></a>
+        <form class="d-flex" method="get" action="{% url 'home' %}" role="search">
+            <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Qidirish..." value="{{ query|default:'' }}" aria-label="Qidirish">
+            <button class="btn btn-sm btn-dark" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+    </div>
+    <nav class="category-nav">
+        <div class="container">
+            <ul class="nav flex-nowrap overflow-auto">
+                <li class="nav-item"><a class="nav-link ps-0 text-nowrap {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Bosh sahifa</a></li>
+                {% for cat in nav_categories %}
+                    <li class="nav-item"><a class="nav-link text-nowrap {% if category.pk == cat.pk %}active{% endif %}" href="{{ cat.get_absolute_url }}">{{ cat.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<main class="flex-grow-1 py-4">
+    <div class="container">
+        {% include "includes/messages.html" %}
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer class="site-footer py-4 mt-4">
+    <div class="container d-flex flex-wrap justify-content-between gap-2 small">
+        <span>© {% now "Y" %} {{ brand_name }}. Maqolalar tahririyat jurnalistlari tomonidan yoziladi.</span>
+        <a href="/api/news/">API</a>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

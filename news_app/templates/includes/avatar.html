@@ -1,0 +1,1 @@
+{% if person.profile.avatar %}<img src="{{ person.profile.avatar.url }}" alt="{{ person.username }}" class="avatar {{ size }}">{% else %}<span class="avatar {{ size }}">{{ person.get_full_name|default:person.username|slice:":1"|upper }}</span>{% endif %}

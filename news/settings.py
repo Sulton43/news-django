@@ -22,12 +22,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-ng_!c@$&zj$pe9t#)sejg97-2ji5+hq(((3$t*q+nijzn4ux5o'
+# Maxfiy kalit GitHub'da turmasligi kerak: u muhit o'zgaruvchisidan (.env) olinadi.
+# Mahalliy ishlash uchun faqat dev kaliti ishlatiladi.
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-dev-only-change-me-in-production',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 
 
 # Application definition
@@ -39,8 +44,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'news_app',
     'rest_framework',
+    'news_app',
 ]
 
 MIDDLEWARE = [
@@ -51,8 +56,11 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'news.middleware.LogRequestMiddleware',
 ]
+
+# So'rovlarni konsolga yozadigan middleware faqat DEBUG rejimida ishlaydi
+if DEBUG:
+    MIDDLEWARE.append('news.middleware.LogRequestMiddleware')
 
 ROOT_URLCONF = 'news.urls'
 
@@ -66,6 +74,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'news_app.context_processors.site_context',
             ],
         },
     },
@@ -115,16 +124,17 @@ USE_I18N = True
 
 USE_TZ = True
 
-LOGIN_URL = 'sign_in'
-LOGIN_REDIRECT_URL = '/profile'
-LOGOUT_REDIRECT_URL = '/sign_in'
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'home'
 
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'news_app/static')
+# collectstatic shu papkaga yig'adi (Git'ga qo'shilmaydi)
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Email
@@ -139,3 +149,15 @@ MAILERS = {
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+
+# Sayt nomi (navbar va sarlavhalarda ko'rinadi)
+SITE_NAME = 'Xabarnoma'
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# API: faqat o'qish uchun, sahifalab beriladi
+REST_FRAMEWORK = {
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 10,
+}

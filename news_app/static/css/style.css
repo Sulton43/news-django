@@ -1,14 +1,62 @@
-.jdu {
-    height: 600px;
-    width: 100%;
-    border-radius: 10px;
-    border: 2px solid #ccc;
+/* Xabarnoma — umumiy uslub (Bootstrap 5 ustidan) */
+:root {
+    --brand: #c8102e;
+    --brand-dark: #9e0c24;
+    --ink: #1a1a1a;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --headline: Georgia, "Times New Roman", serif;
 }
 
+body { color: var(--ink); background: #fafafa; }
+a { color: inherit; }
+a:hover { color: var(--brand); }
 
-.video {
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-    border: 2px solid #ccc;
-}
+.text-brand { color: var(--brand) !important; }
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-brand:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+
+/* Navbar */
+.topbar { background: var(--ink); font-size: .85rem; }
+.site-brand { font-family: var(--headline); font-weight: 700; font-size: 1.7rem; letter-spacing: -.5px; }
+.site-brand span { color: var(--brand); }
+.category-nav { border-bottom: 3px solid var(--ink); background: #fff; }
+.category-nav .nav-link { color: var(--ink); font-weight: 600; font-size: .9rem; text-transform: uppercase; letter-spacing: .3px; }
+.category-nav .nav-link.active, .category-nav .nav-link:hover { color: var(--brand); }
+
+/* Sarlavhalar */
+.headline { font-family: var(--headline); font-weight: 700; line-height: 1.2; }
+.section-title { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    border-bottom: 2px solid var(--ink); padding-bottom: .4rem; margin-bottom: 1.25rem; }
+
+/* Maqola kartochkasi */
+.article-card { background: #fff; border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; transition: box-shadow .15s; }
+.article-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.article-card .cover { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; background: #eee; }
+.cover-placeholder { aspect-ratio: 16 / 9; background: linear-gradient(135deg, #e5e7eb, #f3f4f6);
+    display: flex; align-items: center; justify-content: center; color: #9ca3af; font-size: 2rem; }
+.article-card .card-title { font-family: var(--headline); font-size: 1.15rem; }
+.category-label { color: var(--brand); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; text-decoration: none; }
+.meta { color: var(--muted); font-size: .82rem; }
+
+/* Asosiy (featured) maqola */
+.featured { background: #fff; border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.featured img, .featured .cover-placeholder { width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+.featured .headline { font-size: 2rem; }
+
+/* Maqola sahifasi */
+.article-body { font-size: 1.12rem; line-height: 1.8; }
+.article-body p { margin-bottom: 1.2rem; }
+.article-lead { font-size: 1.25rem; color: #374151; border-left: 4px solid var(--brand); padding-left: 1rem; }
+.article-hero { width: 100%; max-height: 520px; object-fit: cover; border-radius: .5rem; }
+.author-card { background: #fff; border: 1px solid var(--line); border-radius: .5rem; }
+.avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: var(--line);
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: var(--muted); }
+.avatar-lg { width: 96px; height: 96px; font-size: 2rem; }
+
+/* Panel */
+.panel { background: #fff; border: 1px solid var(--line); border-radius: .5rem; }
+.checklist li { margin-bottom: .35rem; }
+
+footer.site-footer { background: var(--ink); color: #d1d5db; }
+footer.site-footer a { color: #fff; text-decoration: none; }
