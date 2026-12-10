@@ -19,10 +19,10 @@ journalists' articles are **reviewed by an editor**.
 **Article workflow:** `Draft → In review → Published` (or `Rejected` with the editor's note).
 
 **Publication template** (`news_app/rules.py`) — an article can be submitted only if:
-- title is 20–120 characters, not ALL CAPS, no `!!!`
-- lead is 150–300 characters, body has at least 150 words
+- title is 10–120 characters, not ALL CAPS, no `!!!`
+- lead is 100–300 characters, body has at least 150 words
 - category, at least one tag and a source are set
-- cover image is at least 800×400 px
+- cover image is at least 600×300 px
 
 The template checks the *form* of an article; the editor checks the *content* of new journalists' work.
 
