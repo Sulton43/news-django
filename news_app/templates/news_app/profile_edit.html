@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Profil — {{ site_name }}{% endblock %}
+{% block content %}
+<div class="panel p-4 mx-auto" style="max-width: 640px">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        {% include "includes/avatar.html" with person=user size="avatar-lg" %}
+        <div>
+            <h1 class="h4 mb-0">{{ user.get_full_name|default:user.username }}</h1>
+            <span class="small text-secondary">{% if user_is_editor %}Muharrir{% elif user_is_journalist %}Jurnalist{% else %}O'quvchi{% endif %}</span>
+            {% if user_is_journalist %}<a href="{% url 'author_detail' user.username %}" class="small ms-2">Ommaviy sahifam</a>{% endif %}
+        </div>
+    </div>
+    <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+        <div class="row g-3">
+            {% for field in user_form %}<div class="col-md-6"><label class="form-label">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}
+            {% for field in profile_form %}
+                {% if field.name != 'position' or user_is_journalist %}
+                <div class="col-12"><label class="form-label">{{ field.label }}</label>{{ field }}
+                    {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{{ field.errors }}</div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <button class="btn btn-brand mt-4">Saqlash</button>
+    </form>
+</div>
+{% endblock %}

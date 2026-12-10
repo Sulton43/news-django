@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }} — {{ site_name }}{% endblock %}
+{% block content %}
+<h1 class="section-title fs-5">{{ category.name }}</h1>
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for article in page_obj %}
+        <div class="col">{% include "includes/article_card.html" %}</div>
+    {% empty %}
+        <p class="text-secondary">Bu kategoriyada hozircha maqola yo'q.</p>
+    {% endfor %}
+</div>
+{% include "includes/pagination.html" %}
+{% endblock %}

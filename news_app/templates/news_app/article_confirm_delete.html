@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="panel p-4 mx-auto" style="max-width: 560px">
+    <h1 class="h4">Maqolani o'chirish</h1>
+    <p>«<strong>{{ article.title }}</strong>» butunlay o'chiriladi. Buni qaytarib bo'lmaydi.</p>
+    <form method="post">{% csrf_token %}
+        <button class="btn btn-danger">Ha, o'chirish</button>
+        <a href="{{ article.get_absolute_url }}" class="btn btn-outline-secondary">Bekor qilish</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{% if article %}Tahrirlash{% else %}Yangi maqola{% endif %} — {{ site_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 headline mb-0">{% if article %}Maqolani tahrirlash{% else %}Yangi maqola{% endif %}</h1>
+    {% if article %}<div>{% include "includes/status_badge.html" with status=article.status label=article.get_status_display %}
+        <a href="{{ article.get_absolute_url }}" class="btn btn-sm btn-outline-dark ms-2"><i class="bi bi-eye"></i> Ko'rish</a></div>{% endif %}
+</div>
+
+{% if article.editor_note %}<div class="alert alert-danger"><strong>Muharrir izohi:</strong> {{ article.editor_note }}</div>{% endif %}
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <form method="post" enctype="multipart/form-data" class="panel p-4" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {% if field.name == 'tags' %}
+                        <div class="d-flex flex-wrap gap-3">{% for cb in field %}<div class="form-check">{{ cb.tag }} <label class="form-check-label" for="{{ cb.id_for_label }}">{{ cb.choice_label }}</label></div>{% endfor %}</div>
+                    {% else %}
+                        {{ field }}
+                    {% endif %}
+                    {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                    {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                </div>
+            {% endfor %}
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" name="action" value="save" class="btn btn-outline-dark"><i class="bi bi-save"></i> Saqlash</button>
+                <button type="submit" name="action" value="submit" class="btn btn-brand"><i class="bi bi-send"></i> Saqlash va nashrga yuborish</button>
+                {% if article %}<a href="{% url 'article_delete' article.pk %}" class="btn btn-link text-danger ms-auto">O'chirish</a>{% endif %}
+            </div>
+        </form>
+    </div>
+
+    <aside class="col-lg-4">
+        <div class="panel p-4">
+            <h2 class="h6 fw-bold"><i class="bi bi-clipboard-check"></i> Nashr qolipi</h2>
+            <p class="small text-secondary">Maqola nashrga yuborilishi uchun quyidagi talablarga mos bo'lishi kerak.</p>
+            {% if article %}
+                {% if problems %}
+                    <ul class="small text-danger checklist ps-3">{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul>
+                {% else %}
+                    <p class="text-success small mb-0"><i class="bi bi-check-circle-fill"></i> Maqola qolipga to'liq mos.</p>
+                {% endif %}
+            {% else %}
+                <ul class="small checklist ps-3 mb-0">
+                    <li>Sarlavha 20–120 belgi, katta harflar va "!!!" ishlatilmasin</li>
+                    <li>Lid 150–300 belgi</li>
+                    <li>Matn kamida 150 so'z</li>
+                    <li>Kategoriya va kamida 1 ta teg</li>
+                    <li>Manba ko'rsatilgan</li>
+                    <li>Muqova rasmi kamida 800×400</li>
+                </ul>
+            {% endif %}
+            <hr>
+            <p class="small text-secondary mb-0">
+                {% if user.profile.is_trusted or user_is_editor %}Siz ishonchli jurnalistsiz: qolipdan o'tgan maqola darhol nashr etiladi.
+                {% else %}Qolipdan o'tgan maqola muharrirga tekshiruvga yuboriladi.{% endif %}
+            </p>
+        </div>
+    </aside>
+</div>
+{% endblock %}
