@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{{ site_name }}{% endblock %}</title>
+    <title>{% block title %}{{ brand_name }}{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{% static 'css/style.css' %}" rel="stylesheet">
@@ -31,7 +31,7 @@
 
 <header class="bg-white">
     <div class="container py-3 d-flex flex-wrap gap-3 justify-content-between align-items-center">
-        <a href="{% url 'home' %}" class="site-brand text-decoration-none text-dark">{{ site_name }}<span>.</span></a>
+        <a href="{% url 'home' %}" class="site-brand text-decoration-none text-dark">{{ brand_name }}<span>.</span></a>
         <form class="d-flex" method="get" action="{% url 'home' %}" role="search">
             <input class="form-control form-control-sm me-2" type="search" name="q" placeholder="Qidirish..." value="{{ query|default:'' }}" aria-label="Qidirish">
             <button class="btn btn-sm btn-dark" type="submit"><i class="bi bi-search"></i></button>
@@ -58,7 +58,7 @@
 
 <footer class="site-footer py-4 mt-4">
     <div class="container d-flex flex-wrap justify-content-between gap-2 small">
-        <span>© {% now "Y" %} {{ site_name }}. Maqolalar tahririyat jurnalistlari tomonidan yoziladi.</span>
+        <span>© {% now "Y" %} {{ brand_name }}. Maqolalar tahririyat jurnalistlari tomonidan yoziladi.</span>
         <a href="/api/news/">API</a>
     </div>
 </footer>

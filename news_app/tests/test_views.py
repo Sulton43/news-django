@@ -56,3 +56,15 @@ def test_api_lists_only_published(client, journalist, make_article):
 def test_api_is_read_only(client, journalist):
     client.force_login(journalist)
     assert client.post('/api/news/', {'title': 'x'}).status_code == 405
+
+
+def test_login_page_shows_site_name(client, db):
+    # LoginView o'zining `site_name` o'zgaruvchisini beradi (server manzili),
+    # shuning uchun shablonlarda `brand_name` ishlatiladi.
+    html = client.get(reverse('login')).content.decode()
+    assert 'Xabarnoma<span>.</span>' in html
+
+
+def test_login_works(client, reader):
+    response = client.post(reverse('login'), {'username': 'reader', 'password': 'pass12345'})
+    assert response.status_code == 302
